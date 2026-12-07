@@ -60,9 +60,43 @@ talosbrain/
 │   └── PROMPTS.md                # 面向豆包 / 通用网页 AI 的 3 组高频提示词
 ├── scripts/
 │   ├── init_brain.py             # 零依赖 Python 3 一键建库脚本
-│   └── validate_brain.py         # 模板与个人外脑目录健康检查脚本
+│   ├── validate_brain.py         # 模板与个人外脑目录健康检查脚本
+│   ├── tidy.py                   # 收件箱按 frontmatter 自动落位（日常维护）
+│   └── check-frontmatter.py      # 库结构校验：四字段 / 日期格式 / 命名
 └── .github/ISSUE_TEMPLATE/       # 星链实测打卡与三轨贡献表单模板
 ```
+
+---
+
+## 建库之后：三条维护命令
+
+建库只是第一步，库能不能活下来取决于「每周 10 分钟归位」。三个零依赖脚本（在**你的外脑库根目录**运行）：
+
+```bash
+# 1. 跑完建库/改完笔记，检查结构是否合规（四字段 / created 格式 / 文件名）
+python scripts/check-frontmatter.py
+
+# 2. 收件箱堆积了，先看归档计划（不动文件）
+python scripts/tidy.py
+#    确认没问题再执行
+python scripts/tidy.py --apply
+
+# 3. 仓库/模板自身的健康检查
+python scripts/validate_brain.py
+```
+
+`tidy.py` 的归档规则（读笔记 frontmatter 的 `tags`）：
+
+| tags 命中 | 归档到 |
+|---|---|
+| 复盘 / 周复盘 / 月复盘 / 总结 / review / 洞察 | `03-复盘与洞察/` |
+| 项目 / project / 进行中 / doing | `01-项目/` |
+| 知识 / 规范 / 索引 / 手册 / 方法论 / knowledge | `02-领域与知识/` |
+| 其余（`status: inbox` 且无归属线索） | 留在 `00-收件箱/`，等你手动判断 |
+
+两个脚本都支持 `--brain <路径>` 指定库位置，Windows / macOS / Linux 通用，不依赖任何第三方包。
+
+> 实测参考：已有 Obsidian 的用户，从下载到跑通闭环约 **10 分钟**；全新机器（含下载安装 Obsidian）约 **25 分钟**。
 
 ---
 
